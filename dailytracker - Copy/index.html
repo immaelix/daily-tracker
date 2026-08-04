@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitPulse — Daily Habits Tracker</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-animation">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<header class="header glass">
+  <div class="logo-group">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+      </svg>
+    </div>
+    <div>
+      <h1 class="logo-text">HabitPulse</h1>
+      <p class="logo-sub">Build your best self, one habit at a time</p>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <div class="date-display">
+      <span id="currentDate" class="date-big"></span>
+      <span id="currentDay" class="date-small"></span>
+    </div>
+    <button id="clearDataBtn" class="secondary-btn header-secondary-btn" type="button">
+      Clear Data
+    </button>
+    <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+      </svg>
+    </button>
+    <button id="addHabitBtn" class="primary-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Add Habit
+    </button>
+  </div>
+</header>
+
+<main class="main-content">
+
+  <section class="stats-grid">
+    <div class="stat-card glass stat-today">
+      <div class="stat-ring-wrap">
+        <svg class="progress-ring" width="100" height="100">
+          <circle class="progress-ring-bg" cx="50" cy="50" r="42"/>
+          <circle id="todayProgress" class="progress-ring-fg" cx="50" cy="50" r="42"/>
+        </svg>
+        <div class="stat-ring-center">
+          <span id="todayPercent" class="stat-percent">0%</span>
+        </div>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">Today's Progress</span>
+        <span id="todayCount" class="stat-value">0 / 0</span>
+        <span class="stat-sub">habits completed</span>
+      </div>
+    </div>
+
+    <div class="stat-card glass stat-streak">
+      <div class="streak-flame">🔥</div>
+      <div class="stat-info">
+        <span class="stat-label">Current Streak</span>
+        <span id="currentStreak" class="stat-value">0 days</span>
+        <span id="streakMsg" class="stat-sub">Keep the fire burning!</span>
+      </div>
+    </div>
+
+    <div class="stat-card glass stat-longest">
+      <div class="trophy-icon">🏆</div>
+      <div class="stat-info">
+        <span class="stat-label">Longest Streak</span>
+        <span id="longestStreak" class="stat-value">0 days</span>
+        <span class="stat-sub">Your personal record</span>
+      </div>
+    </div>
+
+    <div class="stat-card glass stat-total">
+      <div class="sparkle-icon">✨</div>
+      <div class="stat-info">
+        <span class="stat-label">Total Check-ins</span>
+        <span id="totalCheckins" class="stat-value">0</span>
+        <span class="stat-sub">moments of consistency</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-card glass">
+    <span class="quote-mark left">"</span>
+    <p id="quoteText" class="quote-text">Small daily improvements are the key to staggering long-term results.</p>
+    <span class="quote-mark right">"</span>
+    <span id="quoteAuthor" class="quote-author">— Robin Sharma</span>
+  </section>
+
+  <section class="habits-section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="title-icon">🎯</span> Today's Habits
+      </h2>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="health">💪 Health</button>
+        <button class="filter-tab" data-filter="mind">🧠 Mind</button>
+        <button class="filter-tab" data-filter="productivity">⚡ Productivity</button>
+        <button class="filter-tab" data-filter="lifestyle">🌟 Lifestyle</button>
+        <button class="filter-tab" data-filter="creative">🎨 Creative</button>
+      </div>
+    </div>
+
+    <div id="habitsList" class="habits-grid">
+      <!-- Habits injected by JS -->
+    </div>
+
+    <div id="emptyState" class="empty-state glass">
+      <div class="empty-emoji">🌱</div>
+      <h3>No habits yet — start your journey!</h3>
+      <p>Add your first habit and watch your consistency grow day by day.</p>
+      <button class="primary-btn big" onclick="openHabitModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Create Your First Habit
+      </button>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="calendar-card glass">
+      <div class="card-header">
+        <h3 class="card-title">
+          <span class="title-icon">📅</span> Heatmap Calendar
+        </h3>
+        <div class="calendar-nav">
+          <button id="prevMonth" class="nav-btn">←</button>
+          <span id="calendarMonth" class="calendar-label"></span>
+          <button id="nextMonth" class="nav-btn">→</button>
+        </div>
+      </div>
+      <div class="weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+      <div class="heatmap-legend">
+        <span>Less</span>
+        <div class="legend-squares">
+          <span class="heat-0"></span>
+          <span class="heat-1"></span>
+          <span class="heat-2"></span>
+          <span class="heat-3"></span>
+          <span class="heat-4"></span>
+        </div>
+        <span>More</span>
+      </div>
+    </div>
+
+    <div class="week-card glass">
+      <div class="card-header">
+        <h3 class="card-title">
+          <span class="title-icon">📊</span> This Week
+        </h3>
+      </div>
+      <div id="weekBars" class="week-bars">
+        <!-- Bars injected by JS -->
+      </div>
+      <div class="week-labels">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner glass">
+      <div class="footer-line footer-made">Crafted with <span class="heart-beat">💖</span></div>
+      <div class="footer-main">Made by <span class="footer-name">Maelix</span></div>
+      <div class="footer-dedication">— for my love, always & forever 🌙✨</div>
+    </div>
+  </footer>
+
+</main>
+
+<div id="habitModal" class="modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content glass">
+    <div class="modal-header">
+      <h2 id="modalTitle" class="modal-title">New Habit</h2>
+      <button class="modal-close" onclick="closeHabitModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="habitForm" class="modal-body">
+      <input type="hidden" id="habitId">
+
+      <div class="form-group">
+        <label class="form-label">Habit Name</label>
+        <input id="habitName" type="text" class="form-input" placeholder="e.g. Morning meditation" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <div id="categoryOptions" class="category-options">
+          <button type="button" class="category-opt active" data-cat="health">💪 Health</button>
+          <button type="button" class="category-opt" data-cat="mind">🧠 Mind</button>
+          <button type="button" class="category-opt" data-cat="productivity">⚡ Productivity</button>
+          <button type="button" class="category-opt" data-cat="lifestyle">🌟 Lifestyle</button>
+          <button type="button" class="category-opt" data-cat="creative">🎨 Creative</button>
+        </div>
+        <input type="hidden" id="habitCategory" value="health">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Icon</label>
+        <div id="iconOptions" class="icon-options"></div>
+        <input type="hidden" id="habitIcon" value="💧">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Color</label>
+        <div id="colorOptions" class="color-options">
+          <button type="button" class="color-opt active" data-color="#6366f1" style="background:#6366f1"></button>
+          <button type="button" class="color-opt" data-color="#ec4899" style="background:#ec4899"></button>
+          <button type="button" class="color-opt" data-color="#10b981" style="background:#10b981"></button>
+          <button type="button" class="color-opt" data-color="#f59e0b" style="background:#f59e0b"></button>
+          <button type="button" class="color-opt" data-color="#ef4444" style="background:#ef4444"></button>
+          <button type="button" class="color-opt" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+          <button type="button" class="color-opt" data-color="#06b6d4" style="background:#06b6d4"></button>
+          <button type="button" class="color-opt" data-color="#f97316" style="background:#f97316"></button>
+        </div>
+        <input type="hidden" id="habitColor" value="#6366f1">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Goal (times per week)</label>
+        <div class="goal-picker">
+          <input id="habitGoal" type="range" min="1" max="7" value="7" class="form-range">
+          <span id="goalValue" class="goal-value">7 days</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" onclick="closeHabitModal()">Cancel</button>
+        <button id="deleteHabitBtn" type="button" class="danger-btn hidden">Delete</button>
+        <button type="submit" class="primary-btn">Save Habit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="confettiContainer"></div>
+<div id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
